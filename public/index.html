@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#050811" />
+  <title>Work Timeline · Pocket Cloud</title>
+  <link rel="stylesheet" href="./shared-ui/tokens.css" />
+  <link rel="stylesheet" href="./shared-ui/motion.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-bar">
+    <div class="app-brand">
+      <span class="app-badge">WT</span>
+      <div>
+        <h1>Work Timeline</h1>
+        <p class="app-sub">Cross-repo git &amp; release history stitched into the Knowledge Graph</p>
+      </div>
+    </div>
+    <nav class="app-actions" aria-label="Primary navigation">
+      <div class="tab-group" role="tablist" aria-label="Workspace views">
+        <span class="pc-glider tab-glider" id="tabGlider" aria-hidden="true"></span>
+        <button id="tabTimeline" class="pc-btn tab-btn active" type="button" role="tab" aria-selected="true">Timeline</button>
+        <button id="tabAudit" class="pc-btn tab-btn" type="button" role="tab" aria-selected="false">KG Storage Audit</button>
+      </div>
+      <button id="btnRefresh" class="pc-btn" type="button">Refresh</button>
+      <a class="pc-btn" href="/knowledge-graph/">Graph &nearr;</a>
+      <a class="pc-btn" href="/">Pocket Cloud &nearr;</a>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <section id="viewTimeline" class="view-section">
+      <div class="kpi-grid" id="kpiGrid" aria-live="polite"></div>
+
+      <section class="pc-card panel-card velocity-card">
+        <div class="panel-head">
+          <h2>Activity Cadence</h2>
+          <span id="statusLine" class="pc-pill">Connecting&hellip;</span>
+        </div>
+        <div id="velocityBars" class="velocity-bars" aria-label="Daily activity histogram"></div>
+      </section>
+
+      <section class="pc-card panel-card filter-card">
+        <div class="filter-row">
+          <div class="field-group">
+            <label for="repoSelect" class="field-label">Repository</label>
+            <select id="repoSelect" class="pc-input">
+              <option value="">All repositories</option>
+            </select>
+          </div>
+          <div class="field-group grow">
+            <label for="searchInput" class="field-label">Search commits, files, or KG nodes</label>
+            <input id="searchInput" class="pc-input" type="search" placeholder="Filter by title, file path, SHA, or entity..." />
+          </div>
+          <label class="toggle-label" for="autoSaveToggle">
+            <input id="autoSaveToggle" type="checkbox" />
+            <span>Include auto-save checkpoints</span>
+          </label>
+        </div>
+
+        <div class="kind-row" id="kindPills" role="group" aria-label="Commit type filter">
+          <span class="pc-glider kind-glider" id="kindGlider" aria-hidden="true"></span>
+          <button class="kind-pill active" type="button" data-kind="">All</button>
+          <button class="kind-pill" type="button" data-kind="release">Releases</button>
+          <button class="kind-pill" type="button" data-kind="feat">Features</button>
+          <button class="kind-pill" type="button" data-kind="fix">Fixes</button>
+          <button class="kind-pill" type="button" data-kind="refactor">Refactors</button>
+          <button class="kind-pill" type="button" data-kind="docs">Docs</button>
+          <span id="activePivotBadge" class="pivot-badge hidden"></span>
+        </div>
+      </section>
+
+      <div class="workspace-grid">
+        <section class="timeline-pane" aria-label="Chronological timeline">
+          <div id="timelineList" class="timeline-list"></div>
+        </section>
+
+        <aside class="inspector-pane" aria-label="Event and Knowledge Graph inspector">
+          <div class="pc-card panel-card inspector-card" id="inspectorBody">
+            <p class="muted-note">Select any commit, release, or Knowledge Graph chip to inspect its touched files and 1-hop KG neighborhood.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="viewAudit" class="view-section hidden">
+      <div id="auditContent" class="audit-stack"></div>
+    </section>
+  </main>
+
+  <script src="./shared-ui/dom.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "work-timeline",
+  "displayName": "Work Timeline",
+  "version": "1.0.4",
+  "description": "Cross-repo git & release timeline stitched into the Pocket Cloud Knowledge Graph",
+  "port": 4500,
+  "basePath": "/work-timeline",
+  "routePrefix": "/work-timeline",
+  "healthPath": "/work-timeline/api/health",
+  "entry": "server.js",
+  "sharedLibs": [
+    "knowledge-graph",
+    "drive-indexer",
+    "event-bus",
+    "app-kit",
+    "ui-kit"
+  ]
+}
