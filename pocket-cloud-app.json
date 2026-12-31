@@ -1,7 +1,7 @@
 {
   "name": "work-timeline",
   "displayName": "Work Timeline",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Cross-repo git & release timeline stitched into the Pocket Cloud Knowledge Graph",
   "port": 4500,
   "basePath": "/work-timeline",

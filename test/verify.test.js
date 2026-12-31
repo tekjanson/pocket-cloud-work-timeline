@@ -8,7 +8,7 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 
 const { createWorkTimelineApp } = require("../server");
-const { buildWorkTimelineData, classifyCommit } = require("../lib/repo-scanner");
+const { resolveRepoRoot, buildWorkTimelineData, classifyCommit } = require("../lib/repo-scanner");
 const { stitchTimelineToGraph, auditKnowledgeGraphStorage } = require("../lib/kg-stitcher");
 const { loadShared } = require("../lib/shared-loader");
 
@@ -103,6 +103,37 @@ function makeFixtureGraphStore(tmpDir) {
   store.save();
   return { store, graphPath };
 }
+
+test("resolveRepoRoot locates checkout and respects overrides", () => {
+  const prevWork = process.env.WORK_TIMELINE_REPO_ROOT;
+  const prevPc = process.env.POCKET_CLOUD_REPO_ROOT;
+  try {
+    delete process.env.WORK_TIMELINE_REPO_ROOT;
+    delete process.env.POCKET_CLOUD_REPO_ROOT;
+    const detected = resolveRepoRoot();
+    if (fs.existsSync(path.join(__dirname, "..", "..", "catalog.json"))) {
+      assert.ok(
+        fs.existsSync(path.join(detected, ".git")) &&
+          fs.existsSync(path.join(detected, "apps", "catalog.json")),
+        `expected valid repo root, got ${detected}`
+      );
+    } else {
+      assert.ok(typeof detected === "string" && detected.length > 0, `expected non-empty repo root fallback, got ${detected}`);
+    }
+
+    const explicit = path.join(os.tmpdir(), "wt-explicit-root");
+    assert.equal(resolveRepoRoot(explicit), path.resolve(explicit));
+
+    const envRoot = path.join(os.tmpdir(), "wt-env-root");
+    process.env.WORK_TIMELINE_REPO_ROOT = envRoot;
+    assert.equal(resolveRepoRoot(), path.resolve(envRoot));
+  } finally {
+    if (prevWork === undefined) delete process.env.WORK_TIMELINE_REPO_ROOT;
+    else process.env.WORK_TIMELINE_REPO_ROOT = prevWork;
+    if (prevPc === undefined) delete process.env.POCKET_CLOUD_REPO_ROOT;
+    else process.env.POCKET_CLOUD_REPO_ROOT = prevPc;
+  }
+});
 
 test("repo-scanner classifies commits and merges version releases", () => {
   const auto = classifyCommit("chore(auto-save): checkpoint 2 file(s)", []);

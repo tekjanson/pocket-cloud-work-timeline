@@ -8,7 +8,7 @@ const path = require("path");
 const { loadShared } = require("./lib/shared-loader");
 const appKit = loadShared("app-kit");
 const eventBus = loadShared("event-bus");
-const { buildWorkTimelineData } = require("./lib/repo-scanner");
+const { resolveRepoRoot, buildWorkTimelineData } = require("./lib/repo-scanner");
 const {
   loadKnowledgeGraph,
   stitchTimelineToGraph,
@@ -120,7 +120,7 @@ function createWorkTimelineApp(opts = {}) {
     opts.basePath !== undefined ? opts.basePath : process.env.BASE_PATH || "/work-timeline"
   );
   const nodeId = opts.nodeId || process.env.NODE_ID || os.hostname().replace(/\.local$/i, "");
-  const repoRoot = opts.repoRoot ? path.resolve(opts.repoRoot) : path.resolve(__dirname, "..", "..");
+  const repoRoot = resolveRepoRoot(opts.repoRoot);
   const cacheTtlMs = opts.cacheTtlMs !== undefined ? opts.cacheTtlMs : 60000;
 
   const disableMqtt = Boolean(opts.disableMqtt || process.env.DISABLE_MQTT === "1");
